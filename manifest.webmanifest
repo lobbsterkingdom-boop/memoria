@@ -1,0 +1,32 @@
+{
+  "id": "/memoria/",
+  "name": "Memoria",
+  "short_name": "Memoria",
+  "description": "Your second brain – deine persönliche Gedächtnishilfe.",
+  "lang": "de",
+  "start_url": "/memoria/",
+  "scope": "/memoria/",
+  "display": "standalone",
+  "background_color": "#F4F5F7",
+  "theme_color": "#F4F5F7",
+  "icons": [
+    {
+      "src": "icons/icon-192-brain.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-brain.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

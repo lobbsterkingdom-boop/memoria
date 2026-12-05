@@ -1,0 +1,55 @@
+/* Memoria web install/help UI. All selectors scoped to #mem-install-* / .mem-i-* */
+#mem-preview-notice {
+  position: fixed; z-index: 2147483000; top: 8px; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 20px); box-sizing: border-box; margin: 0;
+  padding: 8px 12px; border-radius: 14px; background: #fff; border: 1px solid #e2e5ea;
+  color: #38444e; font: 600 13px/1.35 system-ui, sans-serif; text-align: center;
+}
+#mem-install-fab, #mem-install-dialog { --mi-ink:#1C2329; --mi-bg:#F4F5F7; --mi-card:#FCFCFD; --mi-muted:#78808A; --mi-border:#E2E5EA; --mi-blue:#1F6FEB; --mi-soft:#E3EEFC; --mi-sec:#E9EBEF;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; color: var(--mi-ink); -webkit-font-smoothing: antialiased; box-sizing: border-box; }
+#mem-install-fab *, #mem-install-dialog * { box-sizing: border-box; }
+
+#mem-install-fab { position: fixed; z-index: 2147483000; right: calc(10px + env(safe-area-inset-right, 0px));
+  /* The shared web UI reserves its first 67px. Keep this control entirely
+     inside that strip, above (not over) the profile and brand controls. */
+  top: 8px;
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 4px 12px 4px 5px; border-radius: 999px;
+  background: rgba(252,252,253,.82); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
+  border: 1px solid var(--mi-border); box-shadow: 0 4px 18px rgba(28,35,41,.08); font-size: 13px; font-weight: 600; letter-spacing: -.1px;
+  cursor: pointer; transition: transform .2s ease, opacity .2s ease; animation: mem-i-in .45s cubic-bezier(.2,.8,.2,1) both; }
+#mem-install-fab:hover { transform: translateY(-1px); }
+#mem-install-fab:focus-visible, #mem-install-dialog :focus-visible { outline: 2px solid var(--mi-blue); outline-offset: 2px; }
+#mem-install-fab img { width: 26px; height: 26px; border-radius: 8px; }
+#mem-install-fab.mem-i-mini { padding: 4px; min-width: 44px; justify-content: center; }
+#mem-install-fab.mem-i-mini .mem-i-fab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#mem-install-fab[hidden] { display: none; }
+
+#mem-install-dialog { border: 0; padding: 0; margin: auto; width: min(440px, calc(100vw - 20px)); max-height: calc(100dvh - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  border-radius: 22px; background: var(--mi-card); box-shadow: 0 24px 70px rgba(28,35,41,.22); overflow: hidden; }
+#mem-install-dialog[open] { display: flex; flex-direction: column; animation: mem-i-in .35s cubic-bezier(.2,.8,.2,1) both; }
+#mem-install-dialog::backdrop { background: rgba(28,35,41,.32); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.mem-i-scroll { overflow-y: auto; padding: 22px 20px calc(18px + env(safe-area-inset-bottom,0px)); -webkit-overflow-scrolling: touch; }
+.mem-i-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding-right: 40px; }
+.mem-i-head img { width: 52px; height: 52px; border-radius: 14px; flex: none; }
+.mem-i-title { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.5px; }
+.mem-i-slogan { margin: 2px 0 0; font-size: 13px; color: var(--mi-muted); letter-spacing: .3px; }
+.mem-i-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--mi-sec); color: var(--mi-ink); cursor: pointer; display: grid; place-items: center; }
+.mem-i-primary { width: 100%; min-height: 48px; border: 0; border-radius: 14px; background: var(--mi-ink); color: #F7F8FA; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 16px; }
+.mem-i-primary[hidden] { display: none; }
+.mem-i-sec { border: 1px solid var(--mi-border); border-radius: 16px; padding: 14px 14px 12px; margin-bottom: 10px; background: #fff0; }
+.mem-i-sec h3 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.mem-i-tag { font-size: 11px; font-weight: 600; color: var(--mi-blue); background: var(--mi-soft); padding: 2px 8px; border-radius: 999px; }
+.mem-i-sec ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+.mem-i-sec li { margin: 3px 0; }
+.mem-i-sec.mem-i-here { border-color: var(--mi-blue); background: rgba(227,238,252,.45); }
+.mem-i-note { background: var(--mi-bg); border-radius: 16px; padding: 14px; margin-top: 6px; }
+.mem-i-note h3 { margin: 0 0 6px; font-size: 14px; font-weight: 650; }
+.mem-i-note ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: #2A333B; }
+.mem-i-note li { margin: 4px 0; }
+.mem-i-foot { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.mem-i-ghost { flex: 1 1 140px; min-height: 44px; border-radius: 12px; border: 1px solid var(--mi-border); background: var(--mi-card); color: var(--mi-ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.mem-i-kbd { font-weight: 600; }
+@keyframes mem-i-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #mem-install-fab, #mem-install-dialog[open] { animation: none; transition: none; } }
+@media (max-width: 360px) { .mem-i-scroll { padding-left: 14px; padding-right: 14px; } .mem-i-title { font-size: 19px; } }
+@media (display-mode: standalone) { #mem-install-fab { display: none !important; } }
