@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Memoria",
+    "slug": "memoria",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/memoria-icon.png",
+    "scheme": "memoria",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/memoria-icon.png",
+        "backgroundColor": "#F4F5F7"
+      }
+    },
+    "web": {
+      "favicon": "./assets/images/memoria-icon.png",
+      "output": "static"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
+      "expo-audio",
+      "expo-notifications",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/memoria-brain.png",
+          "imageWidth": 160,
+          "backgroundColor": "#F4F5F7"
+        }
+      ],
+      "expo-sharing",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
